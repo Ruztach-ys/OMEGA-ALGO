@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA // PROJECT: GENESIS-87 — MARS FIRST CONTACT ARCHIVE</title>
+  <style>
+    :root {
+      --bg-dark: #0e0b0a;
+      --panel-bg: #171210;
+      --mars-amber: #ff9e2c;
+      --alert-red: #fc3d21;
+      --terminal-green: #4af626;
+      --text-main: #e2d8d0;
+      --border-line: #3a2b25;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px 110px 15px;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(#261c18 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .terminal-sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--panel-bg);
+      padding: 40px 45px;
+      border: 1px solid var(--border-line);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .top-banner {
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      color: var(--mars-amber);
+      border-top: 2px solid var(--mars-amber);
+      border-bottom: 2px solid var(--mars-amber);
+      padding: 5px 0;
+      margin-bottom: 25px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-line);
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-bar h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .header-bar p {
+      margin: 4px 0 0 0;
+      font-size: 0.82rem;
+      color: var(--mars-amber);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #8ab4f8;
+      text-decoration: none;
+      font-size: 0.82rem;
+      border: 1px solid #8ab4f8;
+      padding: 5px 10px;
+    }
+
+    .back-link:hover {
+      background: rgba(138, 180, 248, 0.15);
+    }
+
+    .log-box {
+      background: #0b0908;
+      border-left: 4px solid var(--mars-amber);
+      padding: 15px 18px;
+      margin-bottom: 28px;
+      font-size: 0.88rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      background: #241b17;
+      color: var(--mars-amber);
+      padding: 6px 12px;
+      border-left: 3px solid var(--mars-amber);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .crew-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+    }
+
+    .crew-grid th, .crew-grid td {
+      border: 1px solid var(--border-line);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .crew-grid th {
+      background: #211815;
+      color: var(--mars-amber);
+    }
+
+    .video-card {
+      background: #0b0908;
+      border: 1px solid var(--border-line);
+      padding: 16px;
+      margin-bottom: 30px;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--mars-amber);
+      letter-spacing: 1px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .telemetry-video {
+      width: 100%;
+      max-height: 480px;
+      border: 1px solid #2a201c;
+      background: #000000;
+      display: block;
+    }
+
+    .transcript-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #b0a399;
+      border-top: 1px dashed var(--border-line);
+      padding-top: 10px;
+    }
+
+    .secret-file {
+      display: none;
+      background: #141a12;
+      border: 1px solid var(--terminal-green);
+      padding: 20px;
+      margin-top: 25px;
+      color: #e6ffed;
+    }
+
+    body.unlocked .secret-file {
+      display: block;
+    }
+
+    .decrypt-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090707;
+      border-top: 2px solid var(--mars-amber);
+      color: #e6e6e6;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 100;
+    }
+
+    .decrypt-bar label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--mars-amber);
+    }
+
+    .decrypt-bar input {
+      background: #1a1412;
+      border: 1px solid #5c463d;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      width: 220px;
+      outline: none;
+    }
+
+    .decrypt-bar button {
+      background: var(--mars-amber);
+      color: #0e0b0a;
+      border: none;
+      padding: 7px 16px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    #status-msg {
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 650px) {
+      .terminal-sheet {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ARCHIVE NOTE: CLONE CONTINGENCY SEEDED FROM PRE-LAUNCH BIOPSIES (1986). ACOUSTIC FREQUENCY LOCKED TO CHANT PHRASE. -->
+
+  <main class="terminal-sheet">
+    <div class="top-banner">ARCHIVE VAULT // INCIDENT I (1987 MARS EXPEDITION) // EYES ONLY</div>
+
+    <div class="header-bar">
+      <div>
+        <h1>PROJECT: GENESIS-87 // FIRST CONTACT LOG</h1>
+        <p>&gt; LOCATION: OLYMPUS PERIMETER, MARS // STATUS: TOTAL CREW LOSS</p>
+      </div>
+      <div class="nav-links">
+        <a href="blackbox.html" class="back-link">&lt; 2011 BLACK-BOX</a>
+        <a href="index.html" class="back-link">&lt; MAIN DOSSIER</a>
+      </div>
+    </div>
+
+    <div class="log-box">
+      <strong>PRE-MISSION DIRECTIVE:</strong> Anticipating unknown biological hazards on the Martian surface, NASA authorized <em>Protocol Genesis</em>—cultivating four identical biological clones in subterranean containment prior to launch. When the 1987 lander was ambushed by an advance scouting party of the Kies, the Earth-side replacements were activated without public disclosure.
+    </div>
+
+    <h2>1. EXPEDITION MANIFEST &amp; CLONE CONTINGENCY</h2>
+    <table class="crew-grid">
+      <tr>
+        <th>ORIGINAL SUBJECT</th>
+        <th>1987 MARS STATUS</th>
+        <th>REPLACEMENT DESIGNATION</th>
+      </tr>
+      <tr>
+        <td>Mark (Subject M-01)</td>
+        <td>KIA — Ambushed at Sector 04</td>
+        <td><strong>Markiplier-2</strong> (Active / Memory Glitch Logged 2015)</td>
+      </tr>
+      <tr>
+        <td>Seán (Subject J-02)</td>
+        <td>KIA — Perimeter Breach</td>
+        <td><strong>Jacksepticeye-2</strong> (Active / Stable)</td>
+      </tr>
+      <tr>
+        <td>Daniel (Subject D-03)</td>
+        <td>KIA — Lander Hull Failure</td>
+        <td><strong>DanTDM-2</strong> (Active / Stable)</td>
+      </tr>
+      <tr>
+        <td>Felix (Subject P-04)</td>
+        <td>KIA — Signal Overload</td>
+        <td><strong>PewDiePie-2</strong> (Active / Stable)</td>
+      </tr>
+    </table>
+
+    <h2>2. RECOVERED 1987 BLACK-BOX TELEMETRY</h2>
+    <section class="video-card">
+      <div class="video-header">
+        <span>[FILE 03 // MARS LANDER BLACK-BOX RECORDING]</span>
+        <span>STATUS: RECOVERED (480P)</span>
+      </div>
+      <video class="telemetry-video" controls preload="metadata">
+        <source src="file03.mp4" type="video/mp4" />
+        Your browser does not support embedded telemetry playback.
+      </video>
+      <div class="transcript-note">
+        <strong>ACOUSTIC ANALYSIS:</strong> Heavy geomagnetic static interrupted by rhythmic, non-human chanting repeating the phonetic sequence later designated as the project's codename.
+      </div>
+    </section>
+
+    <!-- UNLOCKABLE SECRET LOG -->
+    <section class="secret-file" id="secret-log">
+      <strong style="color: #4af626;">[OVERRIDE ACCEPTED // 2015 NEURAL BLEED-THROUGH INCIDENT]</strong>
+      <p>
+        <strong>INCIDENT REPORT (AUGUST 2015):</strong> During an uncontrolled digital stress simulation (<em>Five Nights at Freddy's 4</em>), Clone Subject <strong>Markiplier-2</strong> experienced an acute genetic memory bleed-through—reliving the sensory trauma of the 1987 Martian ambush as the Kies closed in from the dark.
+      </p>
+      <p>
+        <strong>CONTAINMENT CONCLUSION:</strong> Cellular memory cannot be fully scrubbed from pre-launch clones. Furthermore, trace telemetry from Mars confirms the 1987 scouting party did not originate locally—their signal relay pointed directly toward <strong>Jupiter ("The Hills")</strong>, where an Earth-side sleeper node was already waiting to be activated.
+      </p>
+      <p style="font-size: 0.82rem; color: #ff9e2c;">
+        &gt; WARNING: SLEEPER NODE DETECTED ON EARTH FREQUENCY (2.4–5 GHz). <a href="sleeper-node.html" style="color: #4af626; font-weight: bold;">[TRACE COMPROMISED NODE: JOE]</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="decrypt-bar">
+    <label for="code-input">CHANT CIPHER KEY:</label>
+    <input type="text" id="code-input" placeholder="ENTER PHRASE..." autocomplete="off" />
+    <button type="button" onclick="checkCode()">DECRYPT</button>
+    <span id="status-msg"></span>
+  </div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById("code-input").value.trim().toUpperCase();
+      const status = document.getElementById("status-msg");
+      if (input === "O ALGO" || input === "O-ALGO" || input === "OALGO") {
+        document.body.classList.add("unlocked");
+        status.style.color = "#4af626";
+        status.textContent = "ACCESS GRANTED // NEURAL LOG UNLOCKED";
+      } else {
+        status.style.color = "#fc3d21";
+        status.textContent = "INVALID PHRASE";
+      }
+    }
+      document.getElementById("code-input").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") checkCode();
+    });
