@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA // JPL-SUB-09 — SLEEPER NODE SURVEILLANCE (SUBJECT 05)</title>
+  <style>
+    :root {
+      --bg-dark: #090b0e;
+      --panel-bg: #12151c;
+      --signal-cyan: #00f0ff;
+      --alert-red: #fc3d21;
+      --terminal-green: #4af626;
+      --text-main: #d8dee9;
+      --border-line: #28303d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px 110px 15px;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(#1a202c 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .terminal-sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--panel-bg);
+      padding: 40px 45px;
+      border: 1px solid var(--border-line);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .top-banner {
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      color: var(--alert-red);
+      border-top: 2px solid var(--alert-red);
+      border-bottom: 2px solid var(--alert-red);
+      padding: 5px 0;
+      margin-bottom: 25px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-line);
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-bar h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .header-bar p {
+      margin: 4px 0 0 0;
+      font-size: 0.82rem;
+      color: var(--signal-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #8ab4f8;
+      text-decoration: none;
+      font-size: 0.82rem;
+      border: 1px solid #8ab4f8;
+      padding: 5px 10px;
+    }
+
+    .back-link:hover {
+      background: rgba(138, 180, 248, 0.15);
+    }
+
+    .log-box {
+      background: #0a0c10;
+      border-left: 4px solid var(--alert-red);
+      padding: 15px 18px;
+      margin-bottom: 28px;
+      font-size: 0.88rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      background: #1a202c;
+      color: var(--signal-cyan);
+      padding: 6px 12px;
+      border-left: 3px solid var(--signal-cyan);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .video-card {
+      background: #0a0c10;
+      border: 1px solid var(--border-line);
+      padding: 16px;
+      margin-bottom: 25px;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--signal-cyan);
+      letter-spacing: 1px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .telemetry-video {
+      width: 100%;
+      max-height: 480px;
+      border: 1px solid #222;
+      background: #000000;
+      display: block;
+    }
+
+    .transcript-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #9aa5b1;
+      border-top: 1px dashed var(--border-line);
+      padding-top: 10px;
+    }
+
+    .tuner-box {
+      background: #080a0d;
+      border: 2px solid var(--signal-cyan);
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .tuner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .freq-display {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--terminal-green);
+      background: #0f141a;
+      padding: 6px 14px;
+      border: 1px solid #2e3a48;
+      letter-spacing: 2px;
+    }
+
+    .rf-btn {
+      background: var(--signal-cyan);
+      color: #080a0d;
+      border: none;
+      padding: 8px 14px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .rf-btn.active {
+      background: var(--alert-red);
+      color: #ffffff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 12px 0;
+      accent-color: var(--signal-cyan);
+      cursor: pointer;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #8892a0;
+    }
+
+    .signal-readout {
+      margin-top: 15px;
+      padding: 12px;
+      background: #0f1319;
+      border: 1px dashed #344052;
+      font-size: 0.85rem;
+      min-height: 54px;
+    }
+
+    .final-ending {
+      display: none;
+      background: #0d1a12;
+      border: 2px solid var(--terminal-green);
+      padding: 25px;
+      margin-top: 30px;
+      color: #e6ffed;
+    }
+
+    body.unlocked .final-ending {
+      display: block;
+    }
+
+    .decrypt-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #07090c;
+      border-top: 2px solid var(--signal-cyan);
+      color: #e6e6e6;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 100;
+    }
+
+    .decrypt-bar label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--signal-cyan);
+    }
+
+    .decrypt-bar input {
+      background: #141922;
+      border: 1px solid #4a5568;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      width: 220px;
+      outline: none;
+    }
+
+    .decrypt-bar button {
+      background: var(--signal-cyan);
+      color: #07090c;
+      border: none;
+      padding: 7px 16px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    #status-msg {
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 650px) {
+      .terminal-sheet {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="terminal-sheet">
+    <div class="top-banner">FINAL CONTAINMENT FILE // SLEEPER NODE: SUBJECT 05 // EYES ONLY</div>
+
+    <div class="header-bar">
+      <div>
+        <h1>JPL-SUB-09 // EARTH SURVEILLANCE &amp; RF INTERCEPT</h1>
+        <p>&gt; TARGET: JOSEPH BARTOLOZZI // COVER: GOVERNMENT CLONE</p>
+      </div>
+      <div class="nav-links">
+        <a href="mars-1987.html" class="back-link">&lt; 1987 MARS</a>
+        <a href="index.html" class="back-link">&lt; MAIN DOSSIER</a>
+      </div>
+    </div>
+
+    <div class="log-box">
+      <strong>PSYCHOLOGICAL &amp; BIOLOGICAL ASSESSMENT (2026):</strong> Subject 05 was never cloned. Prior to the 2011 Jupiter launch, Joe Bartolozzi absorbed the Mothership's psychic carrier wave and acted as an unwitting pawn of the Hills—sabotaging crew containment and luring the expedition into the ambush. Following the 2013 strike, he slipped back to Earth masquerading as a government-issued replacement. Today, severed from the hive by Veteran Saint IdkSterling's high-density lipid countermeasures, he exists as a hollow, broken shell—broadcasting daily streams to mask his fragmented mind.
+    </div>
+
+    <h2>1. LIPID FARADAY CONTAINMENT FOOTAGE</h2>
+
+    <section class="video-card">
+      <div class="video-header">
+        <span>[FILE 04 // VETERAN SAINT IDKSTERLING — LIPID SHIELD DEPLOYMENT]</span>
+        <span>STATUS: ACTIVE JAMMING (480P)</span>
+      </div>
+      <video class="telemetry-video" controls preload="metadata">
+        <source src="file04.mp4" type="video/mp4" />
+        Your browser does not support embedded telemetry playback.
+      </video>
+      <div class="transcript-note">
+        <strong>CONTAINMENT LOG:</strong> Field footage of Veteran Saint IdkSterling manually compounding and deploying high-density peanut butter lipid arrays to scatter the Hills' 2.4–5 GHz transmission and prevent the Mothership from re-establishing contact with Subject 05.
+      </div>
+    </section>
+    <h2>2. INTERCEPT THE HILLS CARRIER WAVE (RF TUNER)</h2>
+    <section class="tuner-box">
+      <div class="tuner-top">
+        <div>
+          <strong>JOVIAN RELAY RECEIVER</strong><br />
+          <span style="font-size: 0.8rem; color: #9aa5b1;">Sweep frequency band (0.0 – 11.0 GHz) to isolate carrier signal</span>
+        </div>
+        <div class="freq-display" id="freq-val">1.00 GHz</div>
+      </div>
+
+      <button type="button" class="rf-btn" id="audio-toggle" onclick="toggleAudio()">[ENABLE RECEIVER AUDIO]</button>
+
+      <input type="range" id="freq-slider" min="0.0" max="11.0" step="0.05" value="1.0" oninput="updateFrequency(this.value)" />
+
+      <div class="scale-labels">
+        <span>0.0 GHz (DEAD AIR)</span>
+        <span>2.4 GHz (JAMMER FLOOR)</span>
+        <span>5.0 GHz (HIVE SURGE)</span>
+        <span>11.0 GHz (2011 LOCK)</span>
+      </div>
+
+      <div class="signal-readout" id="signal-text">
+        &gt; STATUS: STANDBY. Enable receiver audio and sweep above 2.40 GHz to scan for residual Hills telemetry.
+      </div>
+    </section>
+
+    <section class="final-ending" id="final-ending">
+      <h3 style="margin-top: 0; color: #4af626;">[CONTAINMENT VERIFIED // ARCHIVE SEALED]</h3>
+      <p>
+        <strong>FINAL TELEMETRY REPORT (11.00 GHz — JPL-SUB-09):</strong>
+      </p>
+      <p>
+        IdkSterling's lipid-shielded arrays around Earth are holding at 100% capacity. The Hills on Jupiter remain dormant, the Pluto perimeter remains secured under CoryxKenshin's solo patrols, and Subject 05 (Joseph Bartolozzi) remains severed from the hive—contained behind his fake-clone cover as a non-viable sleeper node.
+      </p>
+      <p>
+        All files across <strong>Project: O Algo</strong> (1987–2026) have been verified and locked. Disconnect from this terminal immediately. Unauthorized retention of these records is a federal offense under NASA Security Directive 09-A.
+      </p>
+      <p style="color: #00f0ff; font-weight: bold; margin-bottom: 0;">
+        // END OF CLASSIFIED RECORD // CONNECTION TERMINATED //
+      </p>
+    </section>
+  </main>
+
+  <div class="decrypt-bar">
+    <label for="code-input">FINAL LOCK KEY:</label>
+    <input type="text" id="code-input" placeholder="ENTER INTERCEPT KEY..." autocomplete="off" />
+    <button type="button" onclick="checkCode()">OVERRIDE</button>
+    <span id="status-msg"></span>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let noiseNode = null;
+    let gainNode = null;
+    let oscNode = null;
+    let oscGain = null;
+    let isAudioOn = false;
+
+    function toggleAudio() {
+      const btn = document.getElementById("audio-toggle");
+      if (!isAudioOn) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        const bufferSize = 2 * audioCtx.sampleRate;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = noiseBuffer;
+        noiseNode.loop = true;
+
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.0;
+
+        oscNode = audioCtx.createOscillator();
+        oscNode.type = "sawtooth";
+        oscNode.frequency.value = 110;
+
+        oscGain = audioCtx.createGain();
+        oscGain.gain.value = 0.0;
+
+        noiseNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscNode.connect(oscGain);
+        oscGain.connect(audioCtx.destination);
+
+        noiseNode.start();
+        oscNode.start();
+
+        isAudioOn = true;
+        btn.textContent = "[MUTE RECEIVER AUDIO]";
+        btn.classList.add("active");
+        updateFrequency(document.getElementById("freq-slider").value);
+      } else {
+        if (audioCtx) {
+          audioCtx.close();
+          audioCtx = null;
+        }
+        isAudioOn = false;
+        btn.textContent = "[ENABLE RECEIVER AUDIO]";
+        btn.classList.remove("active");
+      }
+    }
+
+    function updateFrequency(val) {
+      const freq = parseFloat(val);
+      document.getElementById("freq-val").textContent = freq.toFixed(2) + " GHz";
+      const readout = document.getElementById("signal-text");
+
+      if (freq < 2.4) {
+        readout.style.color = "#8892a0";
+        readout.innerHTML = "&gt; BAND: BELOW 2.40 GHz — Dead air. Peanut butter lipid arrays blocking low-band chatter.";
+        if (isAudioOn) {
+          gainNode.gain.value = 0.005;
+          oscGain.gain.value = 0.0;
+        }
+      } else if (freq >= 2.4 && freq <= 5.0) {
+        const intensity = (freq - 2.4) / 2.6;
+        readout.style.color = "#00f0ff";
+        readout.innerHTML = "&gt; BAND: 2.40–5.00 GHz (ACTIVE HIVEMIND RANGE) — Random static detected. Sleeper node interference rising...";
+        if (isAudioOn) {
+          gainNode.gain.value = 0.02 + intensity * 0.06;
+          oscGain.gain.value = 0.01 * intensity;
+          oscNode.frequency.value = 95 + intensity * 60;
+        }
+      } else if (freq > 5.0 && freq < 10.95) {
+        const surge = (freq - 5.0) / 6.0;
+        readout.style.color = "#ff9e2c";
+        readout.innerHTML = "&gt; WARNING: ABOVE 5.00 GHz — Signal distortion ramping up! Pushing past Faraday jammer threshold...";
+        if (isAudioOn) {
+          gainNode.gain.value = 0.08 + surge * 0.14;
+          oscGain.gain.value = 0.02 + surge * 0.05;
+          oscNode.frequency.value = 160 + surge * 260;
+        }
+      } else {
+        readout.style.color = "#4af626";
+        readout.innerHTML = "&gt; <strong>[11.00 GHz CARRIER LOCK — 2011 TIMESTAMP SYNCED]</strong><br>&gt; DECODED OVERRIDE KEY: <strong style='color:#fc3d21; letter-spacing:2px;'>BROKEN-SHELL-2011</strong>";
+        if (isAudioOn) {
+          gainNode.gain.value = 0.01;
+          oscGain.gain.value = 0.03;
+          oscNode.frequency.value = 440;
+        }
+      }
+    }
+
+    function checkCode() {
+      const input = document.getElementById("code-input").value.trim().toUpperCase();
+      const status = document.getElementById("status-msg");
+      if (input === "BROKEN-SHELL-2011" || input === "BROKEN SHELL 2011") {
+        document.body.classList.add("unlocked");
+        status.style.color = "#4af626";
+        status.textContent = "CONTAINMENT LOCKED // RECORD SEALED";
+      } else {
+        status.style.color = "#fc3d21";
+        status.textContent = "INVALID INTERCEPT KEY";
+      }
+    }
+
+    document.getElementById("code-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkCode();
+    });
+  </script>
+
+</body>
+</html>
