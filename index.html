@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NASA // PROJECT: O ALGO — CLASSIFIED SOLAR CONTAINMENT DOSSIER</title>
-  <style>
+<style>
     :root {
       --paper-bg: #f4f1ea;
       --ink: #1a1a1a;
@@ -13,6 +13,13 @@
       --nasa-red: #fc3d21;
       --stamp-red: #b22222;
       --border-color: #2b2b2b;
+    }
+
+    body:not(.unlocked) .redacted a {
+      pointer-events: none;
+    }
+
+
     }
 
     * {
@@ -389,7 +396,14 @@
 
     <h3>INCIDENT II: THE 2011 JUPITER EXPEDITION ("5 DIED, 4 STOPPED BREATHING")</h3>
     <ul>
-      <span class="redacted"><a href="blackbox.html" style="color: inherit; font-weight: bold;">[ACCESS RECOVERED 2011 BLACK-BOX AUDIO]</a></span>
+   
+   
+      <li>
+        <span class="redacted">
+          <a href="blackbox.html" style="color: inherit; font-weight: bold;">[ACCESS RECOVERED 2011 BLACK-BOX AUDIO]</a>
+        </span>
+      </li>
+
       <li><strong>Subject 01 (<span class="redacted">IShowSpeed</span>):</strong> Trapped inside the engine room keeping core life-support intact during the ambush. Physically deceased; intact DNA recovered in 2013 for cloning.</li>
       <li><strong>Subject 02 (<span class="redacted">KreekCraft / Waldron</span>):</strong> Physically deceased alongside Speed. Intact DNA recovered in 2013. His twin brother, Forrest ("Starling"), quietly assumed sole control of the KreekCraft channel to maintain public cover.</li>
       <li><strong>Subject 03 (<span class="redacted">Mateo</span>):</strong> An artist and astronomy enthusiast charting Jupiter's terrain. First to make physical contact with the Hills. The Mothership completely rewrote his genetic code into the blueprint for the Kies, leaving zero human DNA behind. Permanently uncloned.</li>
