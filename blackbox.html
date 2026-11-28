@@ -115,20 +115,12 @@
       gap: 8px;
     }
 
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border: 1px solid #222;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .telemetry-video {
       width: 100%;
-      height: 100%;
+      max-height: 480px;
+      border: 1px solid #222;
+      background: #000000;
+      display: block;
     }
 
     .transcript-note {
@@ -228,26 +220,18 @@
       <strong>ANALYST NOTE:</strong> The following unedited telemetry recordings were pulled from the 2011 Jupiter expedition craft during the 2013 recovery operation. Audio confirms rapid hostiles ("The Kies") breaching the perimeter and Subject 04 engaging with lethal force to clear the hull.
     </div>
 
-       <!-- VIDEO 1 -->
+    <!-- VIDEO 1 -->
     <section class="video-card">
       <div class="video-header">
         <span>[FILE 01 // EUROPA-JUPITER SURFACE RELAY]</span>
-        <span>STATUS: VERIFIED</span>
+        <span>STATUS: VERIFIED (480P)</span>
       </div>
-      <div class="video-wrapper">
-        <iframe 
-          src="https://www.youtube.com/watch?v=hZhA3ESVYk4" 
-          title="Black Box Audio 01" 
-          frameborder="0" 
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
+      <video class="telemetry-video" controls preload="metadata">
+        <source src="file01.mp4" type="video/mp4" />
+        Your browser does not support embedded telemetry playback.
+      </video>
       <div class="transcript-note">
         <strong>KEY TIMESTAMP (00:25 - 01:28):</strong> Subject reports visual contact with "The Keys" in pursuit, followed by firearm discharge and verbal confirmation of total elimination inside the sector.
-        <br><br>
-        <a href="https://www.youtube.com/watch?v=hZhA3ESVYk4" target="_blank" rel="noopener noreferrer" style="color: #8ab4f8; text-decoration: none; border: 1px solid #8ab4f8; padding: 4px 8px; display: inline-block;">&gt; LAUNCH EXTERNAL ARCHIVE FEED [FILE 01]</a>
       </div>
     </section>
 
@@ -255,25 +239,16 @@
     <section class="video-card">
       <div class="video-header">
         <span>[FILE 02 // INTERNAL HULL DISTRESS COMMS]</span>
-        <span>STATUS: CORRUPTED / PARTIAL</span>
+        <span>STATUS: CORRUPTED / PARTIAL (480P)</span>
       </div>
-      <div class="video-wrapper">
-        <iframe 
-          src="https://www.youtube.com/shorts/i9pyDRhPadc" 
-          title="Black Box Audio 02" 
-          frameborder="0" 
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
+      <video class="telemetry-video" controls preload="metadata">
+        <source src="file02.mp4" type="video/mp4" />
+        Your browser does not support embedded telemetry playback.
+      </video>
       <div class="transcript-note">
         <strong>KEY AUDIO NOTE:</strong> Internal cabin distress signals captured moments before life-support failure in the engine bay (Subjects 01 &amp; 02).
-        <br><br>
-        <a href="https://www.youtube.com/shorts/i9pyDRhPadc" target="_blank" rel="noopener noreferrer" style="color: #8ab4f8; text-decoration: none; border: 1px solid #8ab4f8; padding: 4px 8px; display: inline-block;">&gt; LAUNCH EXTERNAL ARCHIVE FEED [FILE 02]</a>
       </div>
     </section>
-
 
     <!-- UNLOCKABLE SECRET LOG -->
     <section class="secret-file" id="secret-log">
@@ -282,15 +257,15 @@
         "They weren't human anymore. By the time I got my helmet sealed and grabbed the rifle, Mateo was already gone—changed into one of those things. Speed and Waldron held the engine room so I could reach the pod. I fired until nothing moved. God forgive me, I left them there to rot."
       </p>
       <p style="font-size: 0.82rem; color: #8ab4f8;">
-        &gt; NEXT NODE COORDINATE: [ADD YOUR NEXT CLUE OR LINK HERE]
+        &gt; NEXT NODE DETECTED: <a href="mars-1987.html" style="color: #4af626; font-weight: bold;">[ACCESS ARCHIVE: 1987 MARS FIRST CONTACT]</a>
       </p>
     </section>
   </main>
 
   <div class="decrypt-bar">
     <label for="code-input">AUDIO OVERRIDE KEY:</label>
-    <input type="text" id="code-input" placeholder="ENTER KEY..." />
-    <button onclick="checkCode()">DECRYPT</button>
+    <input type="text" id="code-input" placeholder="ENTER KEY..." autocomplete="off" />
+    <button type="button" onclick="checkCode()">DECRYPT</button>
     <span id="status-msg"></span>
   </div>
 
@@ -298,7 +273,6 @@
     function checkCode() {
       const input = document.getElementById("code-input").value.trim().toUpperCase();
       const status = document.getElementById("status-msg");
-      // Password tied to Subject 04's quote in your main dossier
       if (input === "FIRE TIL ITS CLEAR" || input === "FIRE-TIL-ITS-CLEAR") {
         document.body.classList.add("unlocked");
         status.style.color = "#4af626";
