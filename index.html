@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA // PROJECT: O ALGO — CLASSIFIED SOLAR CONTAINMENT DOSSIER</title>
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --ink: #1a1a1a;
+      --muted-ink: #4a4a4a;
+      --nasa-blue: #0b3d91;
+      --nasa-red: #fc3d21;
+      --stamp-red: #b22222;
+      --border-color: #2b2b2b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px 110px 15px;
+      background-color: #1c1e22;
+      background-image: radial-gradient(#2c3036 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .dossier-sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      padding: 45px 55px;
+      border: 1px solid #c8c2b6;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dossier-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.015) 0px,
+        rgba(0, 0, 0, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    .top-banner {
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      color: var(--stamp-red);
+      border-top: 2px solid var(--stamp-red);
+      border-bottom: 2px solid var(--stamp-red);
+      padding: 4px 0;
+      margin-bottom: 25px;
+    }
+
+    .nasa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--border-color);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nasa-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nasa-logo {
+      width: 84px;
+      height: 70px;
+      flex-shrink: 0;
+    }
+
+    .agency-title h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.15rem;
+      margin: 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--nasa-blue);
+    }
+
+    .agency-title p {
+      margin: 3px 0 0 0;
+      font-size: 0.8rem;
+      color: var(--muted-ink);
+      font-weight: bold;
+    }
+
+    .stamp-box {
+      border: 3px solid var(--stamp-red);
+      color: var(--stamp-red);
+      padding: 6px 12px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      letter-spacing: 1.5px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      font-size: 0.85rem;
+    }
+
+    .meta-grid td {
+      border: 1px solid var(--border-color);
+      padding: 7px 10px;
+    }
+
+    .meta-label {
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.05);
+      width: 24%;
+    }
+
+    .cipher-clue {
+      background: #e9e4d8;
+      border: 1px dashed var(--border-color);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cipher-code {
+      font-weight: bold;
+      background: #1a1a1a;
+      color: #f4f1ea;
+      padding: 2px 8px;
+      letter-spacing: 1.5px;
+    }
+
+    .cryptic-underline {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(178, 34, 34, 0.75);
+      text-underline-offset: 4px;
+      color: rgba(26, 26, 26, 0.75);
+    }
+
+    .cryptic-underline strong {
+      color: var(--stamp-red);
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      background: #1a1a1a;
+      color: #f4f1ea;
+      padding: 5px 10px;
+      margin-top: 30px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 3px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 8px 0 16px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .redacted {
+      background-color: #111111;
+      color: transparent;
+      padding: 1px 4px;
+      border-radius: 1px;
+      user-select: none;
+      cursor: not-allowed;
+      transition: background-color 0.7s ease, color 0.7s ease;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .redacted::selection {
+      background: transparent;
+      color: transparent;
+    }
+
+    body.unlocked .redacted {
+      background-color: rgba(178, 34, 34, 0.14);
+      color: var(--ink);
+      user-select: text;
+      cursor: text;
+      border-bottom: 1px dashed var(--stamp-red);
+    }
+
+    .end-file {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 2px solid var(--border-color);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .decrypt-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111317;
+      border-top: 2px solid var(--nasa-blue);
+      color: #e6e6e6;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 100;
+      box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .decrypt-bar label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #8ab4f8;
+    }
+
+    .decrypt-bar input {
+      background: #1e2229;
+      border: 1px solid #4a5568;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      width: 210px;
+      outline: none;
+    }
+
+    .decrypt-bar input:focus {
+      border-color: var(--nasa-red);
+    }
+
+    .decrypt-bar button {
+      background: var(--nasa-blue);
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .decrypt-bar button:hover {
+      background: #1452bd;
+    }
+
+    #status-msg {
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .status-error {
+      color: #ff6b6b;
+    }
+
+    .status-ok {
+      color: #51cf66;
+    }
+
+    @media (max-width: 650px) {
+      .dossier-sheet {
+        padding: 25px 20px;
+      }
+      .stamp-box {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="dossier-sheet">
+    <div class="top-banner">TOP SECRET // OMEGA-HILLS // NOFORN // EYES ONLY</div>
+
+    <header class="nasa-header">
+      <div class="nasa-brand">
+        <!-- Built-in NASA Meatball Vector Insignia -->
+        <svg class="nasa-logo" viewBox="0 0 110 92" xmlns="http://w3.org" aria-label="NASA Insignia">
+          <circle cx="52" cy="46" r="42" fill="#0b3d91" />
+          <path d="M12 56 Q 52 20, 104 16 Q 62 34, 48 78 L 42 54 Z" fill="#fc3d21" />
+          <path d="M10 62 Q 52 14, 98 22" fill="none" stroke="#ffffff" stroke-width="2" />
+          <circle cx="35" cy="24" r="1.3" fill="#ffffff" />
+          <circle cx="68" cy="20" r="1.5" fill="#ffffff" />
+          <circle cx="76" cy="64" r="1.3" fill="#ffffff" />
+          <circle cx="32" cy="68" r="1.2" fill="#ffffff" />
+          <text x="52" y="52" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="1">NASA</text>
+        </svg>
+        <div class="agency-title">
+          <h1>National Aeronautics and Space Administration</h1>
+          <p>DEEP SPACE CONTAINMENT &amp; ANOMALY DIRECTORATE (JPL-SUB-09)</p>
+        </div>
+      </div>
+      <div class="stamp-box" id="doc-stamp">
+        REDACTED COPY<br />STATUS: ACTIVE (2026)
+      </div>
+    </header>
+
+    <table class="meta-grid">
+      <tr>
+        <td class="meta-label">PROJECT DESIGNATION:</td>
+        <td><strong>PROJECT: O ALGO</strong></td>
+        <td class="meta-label">ARCHIVE ID:</td>
+        <td>NASA-JPL-2011-0805-OA</td>
+      </tr>
+      <tr>
+        <td class="meta-label">CLEARANCE LEVEL:</td>
+        <td>OMEGA-HILLS</td>
+        <td class="meta-label">CONTAINMENT STATUS:</td>
+        <td>ACTIVE (2026)</td>
+      </tr>
+    </table>
+
+    <div class="cipher-clue">
+      <span><strong>AUTO-CENSORSHIP PROTOCOL:</strong> Redaction bars active. Enter decoded routing cipher below:</span>
+      <span class="cipher-code">BZRTN-UVYYF</span>
+    </div>
+
+    <h2>1. EXECUTIVE SUMMARY: THE THREAT</h2>
+    <ul>
+      <li>
+        <strong>The Mothership ("The Hills"):</strong> A colossal, living
+        <span class="redacted">bio-mechanical organism disguised as a mountain range on the surface of Jupiter</span>.
+      </li>
+      <li>
+        <strong>The Hivemind ("The Kies / Keys"):</strong> Assimilated biological drones wired directly into the Mothership's psychic/electromagnetic frequency. Capable of <span class="redacted">rewriting human DNA at the cellular level</span>.
+      </li>
+      <li>
+        <strong>Known Countermeasure:</strong> High-density lipid/water compounds (specifically <span class="redacted">peanut butter</span>) absorb and scatter the Mothership's <span class="redacted">2.4–5 GHz hivemind transmission</span>, acting as an effective Faraday signal jammer.
+      </li>
+    </ul>
+
+    <h2>2. CHRONOLOGICAL INCIDENT LOG</h2>
+
+    <h3>INCIDENT I: THE 1987 MARS EXPEDITION (FIRST CONTACT)</h3>
+    <ul>
+• 
+Crew: Markiplier, Jacksepticeye, DanTDM, PewDiePie.
+• 
+Protocol: Pre-mission biological clones were grown on Earth prior to launch as a contingency.
+• 
+Total loss of original crew upon encountering an advance scouting party of the Kies on Mars. Recovered black-box audio contained only static and rhythmic chanting ("O Algo").
+• 
+Earth-raised clones were integrated into society and launched independent media channels. (Note: Subject "Markiplier-2" experienced a documented genetic memory glitch during a 2015 simulation of Five Nights at Freddy's 4, triggering an involuntary flashback to the 1987 Mars ambush.)
+INCIDENT II: THE 2011 JUPITER EXPEDITION ("5 DIED, 4 STOPPED BREATHING")
+• Trapped inside the engine room keeping core life-support intact during the ambush. Physically deceased; intact DNA recovered in 2013 for cloning.
+• Physically deceased alongside Speed. Intact DNA recovered in 2013. His twin brother, Forrest ("Starling"), quietly assumed sole control of the KreekCraft channel to maintain public cover.
+• An artist and astronomy enthusiast charting Jupiter's terrain. First to make physical contact with the Hills. The Mothership completely rewrote his genetic code into the blueprint for the Kies, leaving zero human DNA behind. Permanently uncloned.
+• Suited up in full EVA gear with firearms during an exterior spacewalk when the ambush began. Fought off the Kies ("fire til it's clear") and piloted the escape pod back to Earth alone, leaving them to ROT until 2013. Physically survived, though psychologically shattered by survivor's guilt.
+• Absorbed the Mothership's signal first while wandering into the Hills (omitted from the final crew Polaroid). Presumed dead by NASA, though he survived as a compromised sleeper node.
+INCIDENT III: THE 2012 PLUTO RECONNAISSANCE
+• Crew: Flamingo (Albert), CoryxKenshin.
+• Objective: Trace the outer boundary of the Hills' solar-system-wide signal relay.
+• Ambushed by a Pluto outpost of the Kies attempting to harvest a single biological sample. CoryxKenshin utilized early access knowledge of Pluto's terrain while Flamingo deployed his admin panel to delete and fling the entire Pluto hivemind out of existence. Both returned alive; zero clones required.
+INCIDENT IV: THE 2013 BODY RECOVERY & ANTI-HILLS STRIKE
+• Strike Team: IdkSterling (Veteran Saint), Ray William Johnson (Veteran Saint), Jynxzi (Rookie Operative).
+• Disguised themselves as converted Kies to infiltrate Jupiter's hills, neutralize Joe's compromised stronghold, and recover the remains of Speed and Waldron. Confirmed Mateo's total DNA overwrite.
+• Ray William Johnson and Jynxzi permanently retired from field operations upon witnessing the living Mothership. Joe slipped back to Earth, hiding in plain sight by pretending to be a government-issued clone.
+3. CURRENT CONTAINMENT STATUS (2026)
+• Jupiter (The Hills): Dormant and isolated. Signal relays severed.
+• Secured. CoryxKenshin conducts unannounced 9-to-12-month solo patrols under the cover of "YouTube breaks" to ensure the Kies never re-establish an outer relay.
+• 
+	• to block the Hills from reconnecting with Joe Bartolozzi, who continues streaming as a broken shell under his fake-clone cover.
+	• has completed therapy, built a fulfilling life, and maintains contact with the clones of Speed and Waldron while honoring the memory of his late friend, Mateo.
+// END OF FILE //
+CLEARANCE OVERRIDE:
+DECLASSIFY
+
+const input = document.getElementById("passcode");
+const btn = document.getElementById("unlock-btn");
+const statusMsg = document.getElementById("status-msg");
+const docStamp = document.getElementById("doc-stamp");
+// Target answer after decoding ROT13 ("BZRTN-UVYYF" -> "OMEGA-HILLS")
+const VALID_KEYS = ["OMEGA-HILLS", "OMEGA HILLS", "OMEGAHILLS"];
+function attemptUnlock() {
+const val = input.value.trim().toUpperCase();
+if (VALID_KEYS.includes(val)) {
+document.body.classList.add("unlocked");
+statusMsg.textContent = "ACCESS GRANTED // REDACTIONS LIFTED";
+statusMsg.className = "status-ok";
+docStamp.innerHTML = "DECLASSIFIED
+CLEARANCE: OMEGA";
+input.disabled = true;
+btn.disabled = true;
+btn.textContent = "UNLOCKED";
+} else {
+statusMsg.textContent = "ACCESS DENIED // INVALID CIPHER";
+statusMsg.className = "status-error";
+input.value = "";
+input.focus();
+}
+}
+btn.addEventListener("click", attemptUnlock);
+input.addEventListener("keydown", (e) => {
+if (e.key === "Enter") attemptUnlock();
+});
